@@ -88,7 +88,19 @@ function Reviews() {
             return;
         }
 
-        console.log(formData); // simulate sending to server
+        fetch("http://localhost:5000/reviews", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                firstName: formData.first_name,
+                lastName: formData.last_name,
+                productSlug: formData.product,
+                rating: formData.rating,
+                text: formData.reviewText
+            })
+        })
+            .then((response) => response.json())
+            .then((newReview) => setReviews((prev) => [...prev, newReview]))
 
         setReviewSubmitted(true);
 
@@ -242,9 +254,9 @@ function Reviews() {
                                         onChange={handleChange}
                                     >
                                         <option value="" disabled>Select product</option>
-                                        <option value="Aloe Leaves">Aloe Leaves</option>
-                                        <option value="Bottle Gel">Bottle Gel</option>
-                                        <option value="Aloe Plant">Aloe Plant</option>
+                                        <option value="leaves">Aloe Leaves</option>
+                                        <option value="bottles">Bottle Gel</option>
+                                        <option value="plants">Aloe Plant</option>
                                     </select>
                                     {reviewErrors.product && <div className="field-error">{reviewErrors.product}</div>}
                                 </div>
