@@ -14,21 +14,11 @@ mongoose.connect(process.env.MONGODB_URI)
     .catch((error) => console.log("MongoDB connection failed:", error.message));
 const PORT = 5000;
 
-const createReview = (req, res) => {
+const createReview = async (req, res) => {
     const { firstName, lastName, productSlug, rating, text } = req.body;
 
-    const newReview = {
-        id: reviews.length + 1,
-        firstName,
-        lastName,
-        city: "Thessaloniki, Greece",
-        productSlug,
-        rating,
-        text,
-        likes: 0
-    };
+    const newReview = await Review.create({ firstName, lastName, productSlug, rating, text });
 
-    reviews.push(newReview);
     res.status(201).json(newReview);
 };
 
