@@ -3,7 +3,6 @@ const mongoose = require("mongoose");
 const express = require("express");
 const cors = require("cors");
 const products = require("./products");
-const reviews = require("./reviews");
 const Review = require("./models/Review")
 
 const app = express();
@@ -26,9 +25,10 @@ const getProducts = (req, res) => {
     res.json(products);
 };
 
-const getReviews = (req, res) => {
-    res.json(reviews);
-}
+const getReviews = async (req, res) => {
+    const allReviews = await Review.find();
+    res.json(allReviews);
+};
 
 const handleHome = (req, res) => {
     res.send("Hello from the Aloe server!");

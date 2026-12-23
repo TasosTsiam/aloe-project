@@ -196,7 +196,7 @@ function Reviews() {
                     <div className="all-reviews-container">
                         {reviews.map((review) => (
                             <AllReviews
-                                key={review.id}
+                                key={review._id}
                                 review={review}
                                 productName={getProductShortName(review.productSlug)}
                             />
